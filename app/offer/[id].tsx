@@ -180,6 +180,16 @@ export default function OfferTrackingScreen() {
           </View>
         )}
 
+        {/* Custom relay management */}
+        <View style={styles.section}>
+          <TouchableOpacity
+            style={styles.relayMgmtBtn}
+            onPress={() => router.push(`/offer/relays/${id}` as any)}
+          >
+            <Text style={styles.relayMgmtBtnText}>📍 Gérer les points de retrait</Text>
+          </TouchableOpacity>
+        </View>
+
         <View style={{ height: 120 }} />
       </ScrollView>
 
@@ -235,4 +245,18 @@ const styles = StyleSheet.create({
   noBuyersText: { fontFamily: 'InstrumentSerif_400Regular_Italic', fontSize: 15, color: Colors.textSecondary },
   ctaWrap: { position: 'absolute', bottom: 0, left: 0, right: 0, padding: 20, backgroundColor: Colors.bg, borderTopWidth: 1, borderTopColor: Colors.border },
   cta: { width: '100%' },
+  relayMgmtBtn: {
+    marginTop: 16,
+    padding: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: Colors.goldBorder,
+    backgroundColor: Colors.goldDim,
+    alignItems: 'center',
+  },
+  relayMgmtBtnText: {
+    fontFamily: 'IBMPlexSans_600SemiBold',
+    fontSize: 14,
+    color: Colors.gold,
+  },
 });

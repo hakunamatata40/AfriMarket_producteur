@@ -1,6 +1,6 @@
 // Change this to your machine's IP when testing on a real Android device
 // e.g. 'http://192.168.1.100:8080'
-export const BASE_URL = 'http://192.168.150.95:8080'; // Téléphone physique → IP du PC
+export const BASE_URL = 'http://10.238.164.223:8080'; // Téléphone physique → IP du PC
 
 export const API = {
   // Auth
@@ -26,7 +26,18 @@ export const API = {
   TRANSACTIONS:  `${BASE_URL}/api/v1/wallet/transactions`,
   WITHDRAW:      `${BASE_URL}/api/v1/wallet/withdraw`,
 
+  // Messaging
+  CONVERSATIONS:      `${BASE_URL}/api/v1/messages/conversations`,
+  START_CONVERSATION: `${BASE_URL}/api/v1/messages/conversations/start`,
+  CONVERSATION: (id: string | number) => `${BASE_URL}/api/v1/messages/conversations/${id}`,
+  SEND_MESSAGE: (id: string | number) => `${BASE_URL}/api/v1/messages/conversations/${id}/send`,
+
   // Reference data
   ZONES:  `${BASE_URL}/api/v1/zones`,
   RELAYS: `${BASE_URL}/api/v1/relays`,
-} as const;
+
+  // Custom relays
+  CUSTOM_RELAYS: (id: number | string) => `${BASE_URL}/api/v1/offers/${id}/custom-relays`,
+  CUSTOM_RELAY: (offerId: number | string, relayId: number | string) =>
+    `${BASE_URL}/api/v1/offers/${offerId}/custom-relays/${relayId}`,
+};

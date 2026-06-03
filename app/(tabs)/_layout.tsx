@@ -27,6 +27,8 @@ export default function TabLayout() {
         options={{ title: 'Dashboard', tabBarIcon: ({ focused }: { focused: boolean }) => <Icon label="⬡" focused={focused} /> }} />
       <Tabs.Screen name="offers"
         options={{ title: 'Mes offres', tabBarIcon: ({ focused }: { focused: boolean }) => <Icon label="◉" focused={focused} /> }} />
+      <Tabs.Screen name="messages"
+        options={{ title: 'Messages', tabBarIcon: ({ focused }: { focused: boolean }) => <Icon label="◫" focused={focused} /> }} />
       <Tabs.Screen name="wallet"
         options={{ title: 'Finances', tabBarIcon: ({ focused }: { focused: boolean }) => <Icon label="◎" focused={focused} /> }} />
       <Tabs.Screen name="profile"

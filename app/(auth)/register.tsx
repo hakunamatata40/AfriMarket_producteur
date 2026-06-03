@@ -15,6 +15,7 @@ export default function RegisterScreen() {
   const [step, setStep] = useState(1);
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [momoNumber, setMomoNumber] = useState('');
   const [momoProvider, setMomoProvider] = useState<'MTN' | 'ORANGE'>('MTN');
@@ -30,7 +31,20 @@ export default function RegisterScreen() {
   async function handleSubmit() {
     setLoading(true);
     try {
-      const res = await register({ fullName, phone, password, momoNumber: momoNumber || phone, momoProvider, zoneId });
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+        Alert.alert('Email invalide', 'Veuillez saisir une adresse email valide.');
+        setLoading(false);
+        return;
+      }
+      const res = await register({
+        fullName,
+        phone,
+        password,
+        email: email.trim() || undefined,
+        momoNumber: momoNumber || phone,
+        momoProvider,
+        zoneId,
+      });
       setUser(res.user);
       router.replace('/(tabs)');
     } catch (e: any) {
@@ -75,6 +89,17 @@ export default function RegisterScreen() {
                     keyboardType="phone-pad" />
                 </View>
                 <View style={styles.field}>
+                  <Text style={labelStyle}>
+                    Adresse email <Text style={styles.optional}>(optionnel)</Text>
+                  </Text>
+                  <TextInput style={inputStyle} value={email} onChangeText={setEmail}
+                    placeholder="jean@example.com" placeholderTextColor={Colors.textDim}
+                    keyboardType="email-address" autoCapitalize="none" autoComplete="email" />
+                  <Text style={styles.fieldHint}>
+                    💡 Nécessaire pour réinitialiser votre mot de passe
+                  </Text>
+                </View>
+                <View style={styles.field}>
                   <Text style={labelStyle}>Mot de passe *</Text>
                   <TextInput style={inputStyle} value={password} onChangeText={setPassword}
                     placeholder="Minimum 6 caractères" placeholderTextColor={Colors.textDim}
@@ -82,7 +107,9 @@ export default function RegisterScreen() {
                 </View>
                 <AfriButton label="Suivant →" onPress={() => {
                   if (!fullName || !phone || !password)
-                    return Alert.alert('Requis', 'Remplissez tous les champs.');
+                    return Alert.alert('Requis', 'Remplissez tous les champs obligatoires.');
+                  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
+                    return Alert.alert('Email invalide', 'Saisissez une adresse email valide.');
                   setStep(2);
                 }} size="lg" style={{ marginTop: 8 }} />
               </>
@@ -185,4 +212,6 @@ const styles = StyleSheet.create({
   },
   zoneItemSelected: { borderColor: Colors.gold, backgroundColor: Colors.goldDim },
   zoneText: { fontFamily: 'IBMPlexSans_400Regular', fontSize: 14, color: Colors.textSecondary },
+  optional: { fontFamily: 'IBMPlexSans_400Regular', fontSize: 10, color: Colors.textDim },
+  fieldHint: { fontFamily: 'IBMPlexSans_400Regular', fontSize: 11, color: Colors.textDim, marginTop: 6 },
 });

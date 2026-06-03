@@ -32,6 +32,7 @@ export async function register(data: {
   fullName: string;
   phone: string;
   password: string;
+  email?: string;
   momoNumber?: string;
   momoProvider?: string;
   zoneId?: number;
