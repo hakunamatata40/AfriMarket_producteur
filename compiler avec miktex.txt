@@ -1,0 +1,4 @@
+pdflatex -interaction=nonstopmode rapport_AfriMarket.tex
+bibtex rapport_AfriMarket
+pdflatex -interaction=nonstopmode rapport_AfriMarket.tex
+pdflatex -interaction=nonstopmode rapport_AfriMarket.tex
